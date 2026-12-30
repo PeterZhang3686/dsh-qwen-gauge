@@ -1,0 +1,61 @@
+{
+  "name": "@local/dsh-qwen-usage",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Qwen Gauge — A progress bar in the DeepSeek Harness sidebar showing remaining Qianwen Token Plan Individual allowance.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "qwen",
+    "token-plan",
+    "usage"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeterZhang3686/dsh-qwen-gauge.git"
+  },
+  "homepage": "https://github.com/PeterZhang3686/dsh-qwen-gauge#readme",
+  "bugs": {
+    "url": "https://github.com/PeterZhang3686/dsh-qwen-gauge/issues"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/qwen-api.js && node --check lib/controller.js && node --check lib/routes.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

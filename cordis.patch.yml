@@ -1,0 +1,3 @@
+- insert:
+    - id: qwen-usage
+      name: '@local/dsh-qwen-usage'
